@@ -4,13 +4,24 @@ import {
   route,
 } from "@stripe/ui-extension-sdk/navigation";
 
+import { ActivityPage } from "./pages/Activity";
 import { Home } from "./pages/Home";
 import { MemberDetailPage } from "./pages/MemberDetail";
+import { MembersPage } from "./pages/Members";
 import { RewardDetailPage } from "./pages/RewardDetail";
+import { RewardsPage } from "./pages/Rewards";
 import { TransactionDetailPage } from "./pages/TransactionDetail";
 
+// The router renders the first route whose pattern matches, in declaration
+// order. Static list routes must come before `home`, otherwise its optional
+// `/:tabId?` segment would also match them (e.g. `/members`).
 export const routes = createRoutes({
-  home: route("/:tabId?", (_params, context) => <Home context={context} />),
+  members: route("/members", () => <MembersPage />),
+  rewards: route("/rewards", (_params, context) => (
+    <RewardsPage userContext={context.userContext} />
+  )),
+  activity: route("/activity", () => <ActivityPage />),
+  home: route("/:tabId?", () => <Home />),
   member: route("/members/:id", ({ id }) => <MemberDetailPage id={id} />),
   reward: route("/rewards/:id", ({ id }) => <RewardDetailPage id={id} />),
   transaction: route("/activity/:id", ({ id }) => (

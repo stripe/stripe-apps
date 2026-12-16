@@ -1,28 +1,35 @@
 import { Box, OverviewPage } from "@stripe/ui-extension-sdk/ui";
 
 import { useQueuedToast } from "@/hooks/useQueuedToast";
+import type { TimeHorizon } from "@/pages/Home/components/TimeHorizonMenu";
+import { useProgramMetrics } from "@/pages/Home/hooks/useProgramMetrics";
 import { ChartsModule } from "./components/ChartsModule";
 import { MembersByTierModule } from "./components/MembersByTierModule";
 import { ProgramSummaryModule } from "./components/ProgramSummaryModule";
 import { QuickActionsModule } from "./components/QuickActionsModule";
 import { RecentActivityModule } from "./components/RecentActivityModule";
-import { useOverviewTab } from "./hooks/useOverviewTab";
 
-export function OverviewTab() {
+type OverviewTabProps = {
+  timeHorizon: TimeHorizon;
+  onTimeHorizonChange: (value: TimeHorizon) => void;
+};
+
+export function OverviewTab({
+  timeHorizon,
+  onTimeHorizonChange,
+}: OverviewTabProps) {
   const { queueToast } = useQueuedToast();
   const {
     pending,
     isError,
     error,
     settings,
-    timeHorizonLabel,
-    onTimeHorizonChange,
     recentTransactions,
+    summary,
     tierData,
     memberGrowthChartData,
     revenueChartData,
-    summary,
-  } = useOverviewTab();
+  } = useProgramMetrics(timeHorizon);
 
   if (isError) {
     return (
@@ -39,7 +46,7 @@ export function OverviewTab() {
         <>
           {summary ? (
             <ProgramSummaryModule
-              timeHorizonLabel={timeHorizonLabel}
+              timeHorizon={timeHorizon}
               onTimeHorizonChange={onTimeHorizonChange}
               summary={summary}
               currency={settings?.currency}

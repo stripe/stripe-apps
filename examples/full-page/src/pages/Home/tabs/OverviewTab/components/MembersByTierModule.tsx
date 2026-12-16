@@ -14,17 +14,22 @@ type MembersByTierModuleProps = {
 };
 
 export function MembersByTierModule({ tierData }: MembersByTierModuleProps) {
-  const { navigateToAppRoute } = useNavigation();
+  const { navigateToAppRoute, createAppRoute } = useNavigation();
 
   return (
-    <PageModule title="Members by tier">
+    <PageModule
+      title="Members by tier"
+      extraActions={[
+        { label: "View all", href: createAppRoute({ key: "members" }) },
+      ]}
+    >
       <MeterChart
         data={tierData}
         legendEnabled
         unitFormat={{ unit: "number", options: {} }}
         onSegmentClick={({ data }) => {
           if (!data) return;
-          // Open the Members tab pre-filtered to the clicked tier by passing
+          // Open the Members page pre-filtered to the clicked tier by passing
           // the tier through the route's search params (e.g. ?tier=Barista).
           navigateToAppRoute(memberTierRoute(data.label));
         }}

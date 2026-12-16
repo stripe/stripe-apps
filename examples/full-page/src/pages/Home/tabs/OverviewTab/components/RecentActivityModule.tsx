@@ -20,7 +20,12 @@ export function RecentActivityModule({
   const { createAppRoute } = useNavigation();
 
   return (
-    <PageModule title="Recent activity">
+    <PageModule
+      title="Recent activity"
+      extraActions={[
+        { label: "View all", href: createAppRoute({ key: "activity" }) },
+      ]}
+    >
       <Box css={{ stack: "y", gap: "small" }}>
         {transactions.map((txn, i) => (
           <Box key={txn.id} css={{ stack: "y", gap: "small" }}>
@@ -57,10 +62,6 @@ export function RecentActivityModule({
             </Box>
           </Box>
         ))}
-        <Divider />
-        <Inline css={{ font: "caption", color: "secondary" }}>
-          View the Activity tab for full history
-        </Inline>
       </Box>
     </PageModule>
   );

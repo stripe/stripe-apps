@@ -2,6 +2,9 @@ import uiExtensionJestConfig from '@stripe/ui-extension-tools/jest.config.ui-ext
 
 export default {
   ...uiExtensionJestConfig,
-  // This example ships no tests yet; don't fail the suite when none are found.
-  passWithNoTests: true,
+  moduleNameMapper: {
+    ...uiExtensionJestConfig.moduleNameMapper,
+    // Mirror the `@/*` path alias from tsconfig.json.
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
 };
