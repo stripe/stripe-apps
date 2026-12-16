@@ -66,9 +66,8 @@ export type OverviewSummary = {
 };
 
 /**
- * Program metrics for the Home tabs (summary, trends, and tier breakdown) over
- * the selected time horizon. The Overview and Analytics tabs each read the
- * slices they display.
+ * Program metrics for the Overview tab (summary, trends, and tier breakdown)
+ * over the selected time horizon.
  */
 export function useProgramMetrics(timeHorizon: TimeHorizon) {
   const { data, isLoading, isError, error } = useOverviewQuery();

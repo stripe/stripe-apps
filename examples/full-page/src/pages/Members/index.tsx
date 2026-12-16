@@ -108,13 +108,13 @@ export function MembersPage() {
         rowConfig={{
           onPress: (item) =>
             navigateToAppRoute({ key: "member", params: { id: item.id } }),
+          quickAction: {
+            id: "grant",
+            label: "Grant points",
+            onPress: (item) =>
+              setGrantDrawer({ open: true, memberId: item.id }),
+          },
           actions: [
-            {
-              id: "grant",
-              label: "Grant points",
-              onPress: (item) =>
-                setGrantDrawer({ open: true, memberId: item.id }),
-            },
             {
               id: "edit",
               label: "Edit",

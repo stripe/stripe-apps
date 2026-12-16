@@ -3,29 +3,33 @@ import { Box, OverviewPage } from "@stripe/ui-extension-sdk/ui";
 import { useQueuedToast } from "@/hooks/useQueuedToast";
 import type { TimeHorizon } from "@/pages/Home/components/TimeHorizonMenu";
 import { useProgramMetrics } from "@/pages/Home/hooks/useProgramMetrics";
-import { AtRiskMembersModule } from "./components/AtRiskMembersModule";
-import { CloseToNextTierModule } from "./components/CloseToNextTierModule";
+import { ChartsModule } from "./components/ChartsModule";
+import { MembersByTierModule } from "./components/MembersByTierModule";
 import { ProgramSummaryModule } from "./components/ProgramSummaryModule";
 import { QuickActionsModule } from "./components/QuickActionsModule";
 import { RecentActivityModule } from "./components/RecentActivityModule";
-import { TopRewardsModule } from "./components/TopRewardsModule";
-import { useOverviewInsights } from "./hooks/useOverviewInsights";
 
 type OverviewTabProps = {
   timeHorizon: TimeHorizon;
   onTimeHorizonChange: (value: TimeHorizon) => void;
-  onGrantPoints: (memberId: string) => void;
 };
 
 export function OverviewTab({
   timeHorizon,
   onTimeHorizonChange,
-  onGrantPoints,
 }: OverviewTabProps) {
   const { queueToast } = useQueuedToast();
-  const { pending, isError, error, settings, recentTransactions, summary } =
-    useProgramMetrics(timeHorizon);
-  const insights = useOverviewInsights();
+  const {
+    pending,
+    isError,
+    error,
+    settings,
+    recentTransactions,
+    summary,
+    tierData,
+    memberGrowthChartData,
+    revenueChartData,
+  } = useProgramMetrics(timeHorizon);
 
   if (isError) {
     return (
@@ -37,7 +41,7 @@ export function OverviewTab({
 
   return (
     <OverviewPage
-      pending={pending || insights.pending}
+      pending={pending}
       primaryColumn={
         <>
           {summary ? (
@@ -48,13 +52,10 @@ export function OverviewTab({
               currency={settings?.currency}
             />
           ) : null}
-          <AtRiskMembersModule
-            members={insights.atRiskMembers}
-            engagementWindows={insights.engagementWindows}
-            currency={insights.currency}
-            onGrantPoints={onGrantPoints}
+          <ChartsModule
+            memberGrowthChartData={memberGrowthChartData}
+            revenueChartData={revenueChartData}
           />
-          <TopRewardsModule rewards={insights.topRewards} />
         </>
       }
       secondaryColumn={
@@ -64,7 +65,7 @@ export function OverviewTab({
               queueToast("Member data exported", "success")
             }
           />
-          <CloseToNextTierModule entries={insights.closeToNextTier} />
+          <MembersByTierModule tierData={tierData} />
           <RecentActivityModule transactions={recentTransactions} />
         </>
       }

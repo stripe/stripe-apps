@@ -11,11 +11,11 @@ import {
   DEFAULT_TIME_HORIZON,
   type TimeHorizon,
 } from "./components/TimeHorizonMenu";
-import { AnalyticsTab } from "./tabs/AnalyticsTab";
+import { InsightsTab } from "./tabs/InsightsTab";
 import { OverviewTab } from "./tabs/OverviewTab";
 
 const DEFAULT_TAB = "overview";
-type HomeTabId = "overview" | "analytics";
+type HomeTabId = "overview" | "insights";
 
 type GrantDrawerState = { open: false } | { open: true; memberId?: string };
 
@@ -27,8 +27,8 @@ export function Home() {
     open: false,
   });
 
-  // Shared by the Overview and Analytics tabs so the selected date range
-  // carries over when switching between them.
+  // Held here rather than in the Overview tab so the selected date range
+  // survives switching tabs.
   const [timeHorizon, setTimeHorizon] =
     useState<TimeHorizon>(DEFAULT_TIME_HORIZON);
 
@@ -56,15 +56,13 @@ export function Home() {
           <OverviewTab
             timeHorizon={timeHorizon}
             onTimeHorizonChange={setTimeHorizon}
+          />
+        </Tab>
+        <Tab id="insights" label="Insights">
+          <InsightsTab
             onGrantPoints={(memberId) =>
               setGrantDrawer({ open: true, memberId })
             }
-          />
-        </Tab>
-        <Tab id="analytics" label="Analytics">
-          <AnalyticsTab
-            timeHorizon={timeHorizon}
-            onTimeHorizonChange={setTimeHorizon}
           />
         </Tab>
       </Tabs>

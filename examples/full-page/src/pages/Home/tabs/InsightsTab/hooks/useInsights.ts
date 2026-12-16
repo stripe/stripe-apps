@@ -7,8 +7,8 @@ import {
   getTopRewards,
 } from "../insights";
 
-/** Actionable lists for the Overview tab, derived from members and rewards. */
-export function useOverviewInsights() {
+/** Actionable lists for the Insights tab, derived from members and rewards. */
+export function useInsights() {
   const membersQuery = useMembersQuery();
   const rewardsQuery = useRewardsQuery();
   const { data: settings } = useSettingsQuery();
