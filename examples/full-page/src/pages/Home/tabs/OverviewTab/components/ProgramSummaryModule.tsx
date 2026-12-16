@@ -1,71 +1,30 @@
-import {
-  Box,
-  Inline,
-  Link,
-  Menu,
-  MenuItem,
-  PageModule,
-} from "@stripe/ui-extension-sdk/ui";
+import { Box, Inline, PageModule } from "@stripe/ui-extension-sdk/ui";
 
 import { formatCurrency } from "@/utils/format";
-import type { OverviewSummary } from "../hooks/useOverviewTab";
+import {
+  TimeHorizonMenu,
+  type TimeHorizon,
+} from "@/pages/Home/components/TimeHorizonMenu";
+import type { OverviewSummary } from "@/pages/Home/hooks/useProgramMetrics";
 import { GrowthIndicator } from "./GrowthIndicator";
 import type { ProgramConfig } from "@/data";
 
 type ProgramSummaryModuleProps = {
-  timeHorizonLabel: string;
-  onTimeHorizonChange: (value: string) => void;
+  timeHorizon: TimeHorizon;
+  onTimeHorizonChange: (value: TimeHorizon) => void;
   summary: OverviewSummary;
   currency?: ProgramConfig["currency"];
 };
 
 export function ProgramSummaryModule({
-  timeHorizonLabel,
+  timeHorizon,
   onTimeHorizonChange,
   summary,
   currency,
 }: ProgramSummaryModuleProps) {
   return (
     <PageModule title="Program summary">
-      <Menu
-        onAction={(key) => onTimeHorizonChange(String(key))}
-        trigger={
-          <Link>
-            <Box
-              css={{
-                stack: "x",
-                alignY: "center",
-                gap: "xsmall",
-                paddingX: "small",
-                paddingY: "xxsmall",
-                borderRadius: "rounded",
-                borderColor: "neutral",
-                borderStyle: "solid",
-                borderWidth: 1,
-                font: "caption",
-              }}
-            >
-              <Inline css={{ color: "secondary", fontWeight: "semibold" }}>
-                Date range
-              </Inline>
-              <Inline css={{ color: "secondary" }}>|</Inline>
-              <Inline css={{ fontWeight: "semibold" }}>
-                {timeHorizonLabel}
-              </Inline>
-            </Box>
-          </Link>
-        }
-      >
-        <MenuItem key="4" id="4">
-          Last 4 weeks
-        </MenuItem>
-        <MenuItem key="12" id="12">
-          Last 12 weeks
-        </MenuItem>
-        <MenuItem key="52" id="52">
-          Last 12 months
-        </MenuItem>
-      </Menu>
+      <TimeHorizonMenu value={timeHorizon} onChange={onTimeHorizonChange} />
       <Box
         css={{
           marginTop: "medium",

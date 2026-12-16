@@ -5,6 +5,7 @@ import {
   Link,
   PageModule,
 } from "@stripe/ui-extension-sdk/ui";
+import { useNavigation } from "@stripe/ui-extension-sdk/navigation";
 
 type QuickActionsModuleProps = {
   onExportMembers: () => void;
@@ -13,9 +14,12 @@ type QuickActionsModuleProps = {
 export function QuickActionsModule({
   onExportMembers,
 }: QuickActionsModuleProps) {
+  const { createAppRoute } = useNavigation();
+
   return (
     <PageModule title="Quick actions">
       <Box css={{ stack: "y", gap: "small" }}>
+        <Link href={createAppRoute({ key: "members" })}>View members</Link>
         <Link href="https://dashboard.stripe.com/products" target="_blank">
           Create reward
         </Link>

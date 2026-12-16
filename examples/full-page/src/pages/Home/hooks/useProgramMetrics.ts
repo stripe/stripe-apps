@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   pointsToDollars,
   useMembersQuery,
@@ -6,6 +6,7 @@ import {
   useSettingsQuery,
   type TierName,
 } from "@/data";
+import type { TimeHorizon } from "../components/TimeHorizonMenu";
 
 const assignYears = <T extends { week: string }>(data: T[]) => {
   let year = 2025;
@@ -52,12 +53,6 @@ const aggregateMonthly = <T extends { week: string; value: number }>(
   }));
 };
 
-const TIME_HORIZON_LABELS: Record<string, string> = {
-  "4": "Last 4 weeks",
-  "12": "Last 12 weeks",
-  "52": "Last 12 months",
-};
-
 export type OverviewSummaryMetric = {
   value: number;
   pct: number | null;
@@ -70,15 +65,15 @@ export type OverviewSummary = {
   pointsLiability: OverviewSummaryMetric;
 };
 
-export function useOverviewTab() {
+/**
+ * Program metrics for the Home tabs (summary, trends, and tier breakdown) over
+ * the selected time horizon. The Overview and Analytics tabs each read the
+ * slices they display.
+ */
+export function useProgramMetrics(timeHorizon: TimeHorizon) {
   const { data, isLoading, isError, error } = useOverviewQuery();
   const { data: members } = useMembersQuery();
   const { data: settings } = useSettingsQuery();
-  const [timeHorizon, setTimeHorizon] = useState("4");
-
-  const onTimeHorizonChange = useCallback((value: string) => {
-    setTimeHorizon(value);
-  }, []);
 
   const derived = useMemo(() => {
     if (!data) {
@@ -93,7 +88,7 @@ export function useOverviewTab() {
       pointsLiabilityTrend,
     } = data;
     const recentTransactions = activity.slice(0, 5);
-    const weeksToShow = parseInt(timeHorizon);
+    const weeksToShow = Number(timeHorizon);
     const slicedMembersTrend = membersTrend.slice(-weeksToShow);
     const slicedRevenueTrend = revenueTrend.slice(-weeksToShow);
     const prevMembersTrend = membersTrend.slice(-weeksToShow * 2, -weeksToShow);
@@ -211,8 +206,6 @@ export function useOverviewTab() {
     isError,
     error,
     settings,
-    timeHorizonLabel: TIME_HORIZON_LABELS[timeHorizon] ?? timeHorizon,
-    onTimeHorizonChange,
     recentTransactions: derived?.recentTransactions ?? [],
     tierData: derived?.tierData ?? [],
     memberGrowthChartData: derived?.memberGrowthChartData ?? [],

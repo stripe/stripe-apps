@@ -15,7 +15,7 @@
     "upload": "stripe apps upload"
   },
   "dependencies": {
-    "@stripe/ui-extension-sdk": "9.4.0",
+    "@stripe/ui-extension-sdk": "9.5.0",
     "@tanstack/react-query": "5.101.2",
     "stripe": "^17.7.0"
   },

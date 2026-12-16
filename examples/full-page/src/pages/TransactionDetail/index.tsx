@@ -30,7 +30,7 @@ export function TransactionDetailPage({ id }: TransactionDetailPageProps) {
           {
             type: "link",
             label: "Activity",
-            route: createAppRoute({ key: "home", params: { tabId: "activity" } }),
+            route: createAppRoute({ key: "activity" }),
           },
         ]}
         primaryColumn={
@@ -51,7 +51,7 @@ export function TransactionDetailPage({ id }: TransactionDetailPageProps) {
           {
             type: "link",
             label: "Activity",
-            route: createAppRoute({ key: "home", params: { tabId: "activity" } }),
+            route: createAppRoute({ key: "activity" }),
           },
         ]}
         primaryColumn={<></>}
@@ -67,7 +67,7 @@ export function TransactionDetailPage({ id }: TransactionDetailPageProps) {
         {
           type: "link",
           label: "Activity",
-          route: createAppRoute({ key: "home", params: { tabId: "activity" } }),
+          route: createAppRoute({ key: "activity" }),
         },
       ]}
       primaryColumn={

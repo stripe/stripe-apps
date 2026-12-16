@@ -1,7 +1,6 @@
 export function memberTierRoute(tier: string) {
   return {
-    key: "home" as const,
-    params: { tabId: "members" },
+    key: "members" as const,
     searchParams: { tier },
   };
 }

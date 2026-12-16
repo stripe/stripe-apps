@@ -1,28 +1,31 @@
 import { Box, OverviewPage } from "@stripe/ui-extension-sdk/ui";
 
 import { useQueuedToast } from "@/hooks/useQueuedToast";
-import { ChartsModule } from "./components/ChartsModule";
-import { MembersByTierModule } from "./components/MembersByTierModule";
+import type { TimeHorizon } from "@/pages/Home/components/TimeHorizonMenu";
+import { useProgramMetrics } from "@/pages/Home/hooks/useProgramMetrics";
+import { AtRiskMembersModule } from "./components/AtRiskMembersModule";
+import { CloseToNextTierModule } from "./components/CloseToNextTierModule";
 import { ProgramSummaryModule } from "./components/ProgramSummaryModule";
 import { QuickActionsModule } from "./components/QuickActionsModule";
 import { RecentActivityModule } from "./components/RecentActivityModule";
-import { useOverviewTab } from "./hooks/useOverviewTab";
+import { TopRewardsModule } from "./components/TopRewardsModule";
+import { useOverviewInsights } from "./hooks/useOverviewInsights";
 
-export function OverviewTab() {
+type OverviewTabProps = {
+  timeHorizon: TimeHorizon;
+  onTimeHorizonChange: (value: TimeHorizon) => void;
+  onGrantPoints: (memberId: string) => void;
+};
+
+export function OverviewTab({
+  timeHorizon,
+  onTimeHorizonChange,
+  onGrantPoints,
+}: OverviewTabProps) {
   const { queueToast } = useQueuedToast();
-  const {
-    pending,
-    isError,
-    error,
-    settings,
-    timeHorizonLabel,
-    onTimeHorizonChange,
-    recentTransactions,
-    tierData,
-    memberGrowthChartData,
-    revenueChartData,
-    summary,
-  } = useOverviewTab();
+  const { pending, isError, error, settings, recentTransactions, summary } =
+    useProgramMetrics(timeHorizon);
+  const insights = useOverviewInsights();
 
   if (isError) {
     return (
@@ -34,21 +37,24 @@ export function OverviewTab() {
 
   return (
     <OverviewPage
-      pending={pending}
+      pending={pending || insights.pending}
       primaryColumn={
         <>
           {summary ? (
             <ProgramSummaryModule
-              timeHorizonLabel={timeHorizonLabel}
+              timeHorizon={timeHorizon}
               onTimeHorizonChange={onTimeHorizonChange}
               summary={summary}
               currency={settings?.currency}
             />
           ) : null}
-          <ChartsModule
-            memberGrowthChartData={memberGrowthChartData}
-            revenueChartData={revenueChartData}
+          <AtRiskMembersModule
+            members={insights.atRiskMembers}
+            engagementWindows={insights.engagementWindows}
+            currency={insights.currency}
+            onGrantPoints={onGrantPoints}
           />
+          <TopRewardsModule rewards={insights.topRewards} />
         </>
       }
       secondaryColumn={
@@ -58,7 +64,7 @@ export function OverviewTab() {
               queueToast("Member data exported", "success")
             }
           />
-          <MembersByTierModule tierData={tierData} />
+          <CloseToNextTierModule entries={insights.closeToNextTier} />
           <RecentActivityModule transactions={recentTransactions} />
         </>
       }
